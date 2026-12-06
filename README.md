@@ -18,8 +18,9 @@ A backyard wood-fire grill built from a stainless washing-machine drum wrapped i
 | Air vents | 3, one brick left out of the bottom course each, evenly spaced. Point one toward where you stand (ash rake-out) |
 | Cap | About 19 bricks laid crosswise, resting on the drum lip, **joints packed with clay-sand** |
 | Bottom grate | The old 23 in grill grate, on the risers. The drum stands on it and the fire burns on it |
-| Heights | Riser top 2¼ in, bottom grate 2¾ in, drum rim and ring top 16¼ in, cap top 19½ in |
-| Gravel pad | 40 in circle, 4 in deep, compacted |
+| Base | One course of cinder block, 48 × 48 in (18 blocks), cores filled with gravel, 1 in of sand on top, on a compacted 4 in gravel pad about 52 in square |
+| Heights above the sand | Riser top 2¼ in, bottom grate 2¾ in, drum rim and ring top 16¼ in, cap top 19½ in |
+| Heights from the ground | Block top 8 in, sand top 9 in, drum rim and ring top 25¼ in, **cap and cooking grate 28½ in** |
 | Bricks used | About 69 (3 risers + 47 ring + 19 cap) |
 | Cooking grate | 30 in round (28–32 in OK), solid bars ¼ in or thicker, or cast iron. Sits on the cap. **Needed**: the old 23 in grate becomes the bottom grate |
 
@@ -31,7 +32,7 @@ A backyard wood-fire grill built from a stainless washing-machine drum wrapped i
 
 There are two chambers:
 
-1. **The drum (inner chamber).** An open, perforated tube. The fire burns on the bottom grate it stands on, and ash drops through to the gravel. Primary air comes up from below through the grate.
+1. **The drum (inner chamber).** An open, perforated tube. The fire burns on the bottom grate it stands on, and ash drops through to the gravel. Primary air comes up from below through the grate. Ash lands on the sand layer, not on bare block.
 2. **The air jacket (outer chamber).** The 2 in gap between the drum and the brick. The fire heats the drum, the drum heats the air in the gap, and hot air rises. That pulls fresh air in through the vents, and it reaches the fire already preheated. Preheated air burns more of the smoke.
 
 The **brick cap** seals off the top of the gap, so the air has to go through the drum's holes instead of escaping out the top. **Straight bricks fanned around a circle leave wedge-shaped gaps**, so the cap only seals once its joints are packed (see Step 6).
@@ -56,7 +57,9 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 **On hand**
 - About 70 red clay bricks. Tap-test them: a clear ring means solid, a dull thud means a hidden crack. Use cracked ones as spares.
 - The washer drum, your dome lid, and your old 23 in grate (it becomes the bottom grate)
-- Gravel, about 3 cu ft (a 40 in circle, 4 in deep)
+- Gravel, about 9–10 cu ft for the 4 in pad (about 52 in square) plus filling the block cores
+- **22 cinder blocks** (two-core, 8 × 8 × 16 in): 18 for the platform, 4 for the seat
+- Sand, about 1½ cu ft (a 1 in layer on the 48 × 48 in platform)
 - Rebar, plain bare steel only, not green epoxy-coated
 - An old bed frame (angle iron) for grate rails. Grind the paint off and confirm it isn't galvanized.
 - Optional: clay soil and sand for clay-sand mortar (1 part clay to 2–3 parts sand)
@@ -91,25 +94,31 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 
 ## Build steps
 
-### Step 1: Gravel pad
-1. Mark a **40 in circle**: drive a stake at the center and swing a 20 in string.
-2. Strip the sod and dig **4 in** deep.
-3. Fill with gravel in two layers, **tamping each one**, then check it's level in two directions. Compacted gravel drains and resists frost movement better than a loose, thin layer.
+### Step 1: Gravel pad and block platform
+The platform gets the fire off frozen, wet ground, drains through the gravel, and raises the cooking grate to about 28½ in, so you're not bent all the way over.
+
+1. Mark a **52 in square**. Strip the sod and dig **4 in** deep.
+2. Fill with gravel in two layers, **tamping each one**, then check it's level in two directions.
+3. Lay **18 cinder blocks flat, holes facing up**: 3 across (16 in each) by 6 rows deep (8 in each) = **48 × 48 in**. Butt them tight and keep them level.
+4. **Fill the block holes with gravel.** Water drains straight through, and the platform stays stable.
+5. Spread **1 in of sand** over the whole top and screed it level. The sand shields the concrete from falling embers, since block cracks when hot coals land on it fire after fire.
+
+![Block platform and heights](diagrams/04-section-heights.svg)
 
 ### Step 2: Risers
 1. Set **3 bricks flat** in a triangle at the center, each about 6 in out from center.
-2. Press them about **1 in into the gravel** so their tops sit at **2¼ in**.
+2. Push them **down through the sand** so they sit on the block. Their tops end up 2¼ in above the sand.
 3. Check that all three are level with each other.
-4. Lay the **old 23 in grill grate** on the risers. That's the bottom grate: the fire burns on it, and ash falls through to the gravel. A grate's thickness adds about ½ in, so its top sits at about 2¾ in.
+4. Lay the **old 23 in grill grate** on the risers. That's the bottom grate: the fire burns on it, and ash falls through onto the sand. A grate's thickness adds about ½ in, so its top sits at about 2¾ in.
 
 ### Step 3: Set the drum
 1. Stand the drum (an open tube) on the bottom grate, centered.
-2. Check that the rim is level. It should land at **16¼ in**. If it sits high or low, adjust how far the risers are pressed into the gravel.
+2. Check that the rim is level. It should land at **16¼ in above the sand** (25¼ in from the ground). If it sits high or low, shim the risers or scrape out a little sand under them.
 
 ![Plan view](diagrams/01-plan-view.svg)
 
 ### Step 4: First course and vents
-1. Lay a **10-sided ring** of bricks flat, long side running around the drum.
+1. Lay a **10-sided ring** of bricks flat on the sand, long side running around the drum.
 2. Keep the **inner face of every brick 2 in from the drum**. Use the spacer.
 3. **Leave 3 bricks out**, evenly spaced (positions 1, 4 and 8 of 10). Those are the air vents.
 4. **Turn the ring so one vent faces where you'll stand.** That vent is your ash rake-out: a small garden hoe pulls ash from under the drum without taking anything apart.
@@ -167,13 +176,24 @@ The ring can be dry-stacked. Clay-sand mortar makes it sturdier and seals it bet
 | Flavor | Strong smoke flavor | Cleaner; add wood chunks for flavor |
 | Cost | Free or cheap | Higher |
 
+**Cooking**
+- **Steak, burgers, bacon:** go direct, over the fire or the coals. This is what the pit does best.
+- **Chicken and roasts:** set up **two zones**. Pile the coals on one side of the drum and put the food over the cooler side, or out on the part of the 30 in grate that sits over the brick cap. Put the dome lid over it.
+- **Long smokes:** possible, but this is a grill first. Keep the heat low with small splits, the dome lid on, and 1–2 vents partly blocked. Expect to tend it; it won't hold a temperature on its own like a smoker.
+
 **Best of both:** burn wood down to a glowing coal bed (30–45 minutes), then cook over the coals. Rake them into a pile for a hotter sear, and add a fresh split now and then for flame and smoke flavor.
 
 **Rules of thumb**
 - Don't fill the drum past about **¾ full**. Leave room above the wood for the smoke to burn off.
 - Burn **dry, split wood**. Wet wood smokes no matter how the pit is built.
 - Keep the **vents clear** of ash, leaves and snow.
-- **Rake the ash out from under the bottom grate** through the rake-out vent every 2–3 fires, before it builds up to the grate. There's only about 2 in of space under there.
+- **Rake the ash out from under the bottom grate** through the rake-out vent every 2–3 fires, before it builds up to the grate. There's only about 2 in of space under there. With the platform, the rake-out vent sits 8 in higher, so you don't have to kneel.
+
+---
+
+## Seating
+
+Use 4 of the spare blocks for 2 stacks, 2 blocks tall, with a flat stone slab or a 2×10 board across them. That makes a seat about 18 in high. Put it in the rest of the 4 × 7 ft area, **2–3 ft from the brick ring**, close enough to feel the heat. A stone top soaks up some warmth from the fire; wood stays cooler to the touch.
 
 ---
 
@@ -220,6 +240,7 @@ Also note how evenly the drum heats, whether the cap joints pass the smoke test,
 - **No underground air intake.** In clay soil, a buried intake fills with water and ice. Vents at ground level pull the same air.
 - **Not sunk below grade.** A sunken pit collects water and ash and gets harder to clean. The vents stay at least 1 in above the surrounding ground.
 - **No organic fill under the pad.** It rots and settles and holds water. Use gravel only.
+- **Raised on one course of block.** It gets the fire off frozen, wet ground, drains, makes cleanout easier, and gives a comfortable cooking height. Two courses (counter height) was considered, but it puts the heat above seated people and uses every block.
 - **Keep limestone away from direct fire.** Do a vinegar test: if it fizzes, it's carbonate stone. Long, hot fires can make it crumble or crack. The old garden rocks become decorative edging outside the ring.
 - **Painted or galvanized steel stays out of the fire.** Grind paint off anything that goes near it. Hot zinc gives off toxic fumes.
 
@@ -236,6 +257,12 @@ Also note how evenly the drum heats, whether the cap joints pass the smoke test,
 | **Total** | **~69** |
 | Charcoal riser bricks (optional) | 3 more |
 | Spares from 100 | ~28 |
+
+| Part | Cinder blocks |
+|---|---|
+| Platform (48 × 48 in, 1 course) | 18 |
+| Seat (2 stacks of 2) | 4 |
+| **Total** | **22** (14 spare of 36) |
 
 ---
 
