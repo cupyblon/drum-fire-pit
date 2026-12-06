@@ -6,6 +6,26 @@ Status: **design only. Not yet built or tested.** Performance claims ("hotter, l
 
 ---
 
+## v2.4: Risers under the drum wall, grate and sand upkeep (2026-12-06)
+
+**Changed**
+- The 3 riser bricks now point out from the center like spokes, with the outer end about 11 in out, **right under the drum wall**. They used to sit about 6 in from center. Same 3 bricks, same heights. Diagrams and the 3D model are updated to match.
+- Bottom grate: run the old grate until it burns out, then swap in a spare grate or plain rebar (6–8 bars, about 1 in apart). No galvanized, painted or epoxy-coated steel.
+- Maintenance: refresh the sand every few fires, re-level it each season, and check the bottom grate when raking.
+- Test log: added a one-time vent measurement table and a "bottom grate condition" column.
+- Parked ideas: a spring review of upgrades based on the test log, budget and use.
+
+**Why**
+- Outside reviews (ChatGPT and Grok) flagged that the old grate is now structural. With the risers at 6 in, the drum's weight sat on the grate rim about 5 in past any support, and an old, hot grate can sag and tip the drum. Putting brick under the wall carries that load directly.
+- The owner confirmed the old grate needs replacing eventually and has spare grates and rebar on hand, so the guide plans for reuse instead of a purchase.
+- Ash mixes into the sand and it drifts, so it needs regular topping up to keep protecting the block (Grok).
+- The 80 sq in vent figure is calculated, not measured (Grok). Measuring the real openings once makes the airflow numbers checkable.
+
+**Not changed**
+- Vent math. A missing flat brick leaves about an 8¼ × 3¼ in gap, so 80 sq in holds, and the vents are still the smallest opening, so they still control the flow.
+
+---
+
 ## v2.3: Local rules, gravel spec, safer quenching (2026-12-06)
 
 **Changed**

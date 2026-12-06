@@ -19,7 +19,7 @@ A backyard wood-fire grill built from a stainless washing-machine drum wrapped i
 | Ring inside / outside | 27 in / about 34–35 in |
 | Air vents | 3, one brick left out of the bottom course each, evenly spaced. Point one toward where you stand (ash rake-out) |
 | Cap | About 19 bricks laid crosswise, resting on the drum lip, **joints packed with clay-sand** |
-| Bottom grate | The old 23 in grill grate, on the risers. The drum stands on it and the fire burns on it |
+| Bottom grate | The old 23 in grill grate, on the risers. The drum stands on it and the fire burns on it. Run it until it burns out, then swap in a spare grate or plain rebar |
 | Base | One course of cinder block, 48 × 48 in (18 blocks), cores filled with gravel, 1 in of sand on top, on a compacted 4 in gravel pad about 52 in square |
 | Heights above the sand | Riser top 2¼ in, bottom grate 2¾ in, drum rim and ring top 16¼ in, cap top 19½ in |
 | Heights from the ground | Block top 8 in, sand top 9 in, drum rim and ring top 25¼ in, **cap and cooking grate 28½ in** |
@@ -121,10 +121,16 @@ The platform gets the fire off frozen, wet ground, drains through the gravel, an
 ![Block platform and heights](diagrams/04-section-heights.svg)
 
 ### Step 2: Risers
-1. Set **3 bricks flat** in a triangle at the center, each about 6 in out from center.
+1. Set **3 bricks flat, pointing out from the center like spokes** (120° apart). Put the outer end of each brick about **11 in from center**, so it sits right under the drum wall (the drum's radius is 11½ in). The inner ends land about 3 in from center.
 2. Push them **down through the sand** so they sit on the block. Their tops end up 2¼ in above the sand.
 3. Check that all three are level with each other.
 4. Lay the **old 23 in grill grate** on the risers. That's the bottom grate: the fire burns on it, and ash falls through onto the sand. A grate's thickness adds about ½ in, so its top sits at about 2¾ in.
+
+**Why the risers sit under the wall:** the drum's weight goes through the grate rim straight into brick. The grate only carries the fire, so a hot, old grate won't sag and tip the drum. Before building the ring, set the drum on and check that its rim sits squarely over all 3 bricks.
+
+**When the old grate burns out:** swap in one of these. No purchase needed.
+- **A spare grill grate,** 22–23 in. Chrome or nickel plating is fine. **No galvanized steel** (shiny or dull gray with a crystal-like pattern; it gives off zinc fumes) and no peeling paint.
+- **Plain rebar,** 6–8 bars about 24–25 in long, laid across the 3 risers about 1 in apart. The bar ends carry the drum rim. **No green (epoxy-coated) or galvanized bars.**
 
 ### Step 3: Set the drum
 1. Stand the drum (an open tube) on the bottom grate, centered.
@@ -203,6 +209,8 @@ The ring can be dry-stacked. Clay-sand mortar makes it sturdier and seals it bet
 - Burn **dry, split wood**. Wet wood smokes no matter how the pit is built.
 - Keep the **vents clear** of ash, leaves and snow.
 - **Rake the ash out from under the bottom grate** through the rake-out vent every 2–3 fires, before it builds up to the grate. There's only about 2 in of space under there. With the platform, the rake-out vent sits 8 in higher, so you don't have to kneel.
+- **Refresh the sand.** Ash mixes into it and it drifts. Every few fires, scoop out the ash-sand mix near the rake-out vent and top it back up to 1 in. Re-level it once a season.
+- **Check the bottom grate** when you rake: look for sagging, warping or burned-through bars, and note it in the test log.
 
 ---
 
@@ -227,11 +235,17 @@ Use 4 of the spare blocks for 2 stacks, 2 blocks tall, with a flat stone slab or
 
 The claims "hotter fire, less smoke" are design intent until they're tested. Run the old open drum and the finished build with the same wood and log both.
 
-| Date | Setup | Wood (type, dryness) | Smoke at startup (0–5) | Smoke after 15 min (0–5) | Grate temp | Wood used / hour | Vents | Notes |
-|---|---|---|---|---|---|---|---|---|
-| | Open drum (baseline) | | | | | | n/a | |
-| | Brick ring | | | | | | 3 open | |
-| | Brick ring | | | | | | 1 blocked | |
+**Once, after the ring is laid:** measure each vent's actual opening (width × height) and write it here. The guide assumes 8¼ × 3¼ in each, about 80 sq in total.
+
+| Vent 1 | Vent 4 (rake-out) | Vent 8 | Total |
+|---|---|---|---|
+| | | | |
+
+| Date | Setup | Wood (type, dryness) | Smoke at startup (0–5) | Smoke after 15 min (0–5) | Grate temp | Wood used / hour | Vents | Bottom grate condition | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| | Open drum (baseline) | | | | | | n/a | | |
+| | Brick ring | | | | | | 3 open | | |
+| | Brick ring | | | | | | 1 blocked | | |
 
 Also note how evenly the drum heats, whether the cap joints pass the smoke test, and whether ash builds up under the drum.
 
@@ -284,6 +298,7 @@ Also note how evenly the drum heats, whether the cap joints pass the smoke test,
 
 ## Parked ideas
 
+- **Spring review:** decide on upgrades (a heavier bottom grate, a cast-iron cooking grate) based on the test log, the budget for hobby projects, and how much the pit actually gets used.
 - **Griddle top:** a flat steel plate (¼ in or thicker) laid on the cap over the fire works as a griddle for eggs, smash burgers and veggies.
 - **Fan-forced air:** a small USB fan pointed into one vent pushes extra air through the jacket, like commercial gasifier stoves. Expect a hotter fire, less smoke and faster-burning wood, with a risk of warping the drum. Not planned.
 
