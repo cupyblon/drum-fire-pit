@@ -10,17 +10,18 @@ A backyard wood-fire grill built from a stainless washing-machine drum wrapped i
 
 | Item | Spec |
 |---|---|
-| Drum | 23 in diameter × 13½ in tall, perforated stainless |
+| Drum | 23 in diameter × 13½ in tall, perforated stainless. **Open tube: no top, no bottom.** About 190 sq in of holes |
 | Bricks | Old solid red clay, about 8¼ × 3½ × 3¼ in |
 | Ring | 10-sided, 10 bricks per course, 5 courses |
 | Air gap | 2 in all the way around |
 | Ring inside / outside | 27 in / about 34–35 in |
 | Air vents | 3, one brick left out of the bottom course each, evenly spaced. Point one toward where you stand (ash rake-out) |
 | Cap | About 19 bricks laid crosswise, resting on the drum lip, **joints packed with clay-sand** |
-| Heights | Riser top 2¾ in, drum rim and ring top 16¼ in, cap top 19½ in |
+| Bottom grate | The old 23 in grill grate, on the risers. The drum stands on it and the fire burns on it |
+| Heights | Riser top 2¼ in, bottom grate 2¾ in, drum rim and ring top 16¼ in, cap top 19½ in |
 | Gravel pad | 40 in circle, 4 in deep, compacted |
 | Bricks used | About 69 (3 risers + 47 ring + 19 cap) |
-| Cooking grate | 30 in round (28–32 in OK), solid bars ¼ in or thicker, or cast iron. Sits on the cap. The current 23 in grate needs angle-iron rails |
+| Cooking grate | 30 in round (28–32 in OK), solid bars ¼ in or thicker, or cast iron. Sits on the cap. **Needed**: the old 23 in grate becomes the bottom grate |
 
 ---
 
@@ -30,7 +31,7 @@ A backyard wood-fire grill built from a stainless washing-machine drum wrapped i
 
 There are two chambers:
 
-1. **The drum (inner chamber).** The fire burns here, on a raised grate so ash drops away from the wood.
+1. **The drum (inner chamber).** An open, perforated tube. The fire burns on the bottom grate it stands on, and ash drops through to the gravel. Primary air comes up from below through the grate.
 2. **The air jacket (outer chamber).** The 2 in gap between the drum and the brick. The fire heats the drum, the drum heats the air in the gap, and hot air rises. That pulls fresh air in through the vents, and it reaches the fire already preheated. Preheated air burns more of the smoke.
 
 The **brick cap** seals off the top of the gap, so the air has to go through the drum's holes instead of escaping out the top. **Straight bricks fanned around a circle leave wedge-shaped gaps**, so the cap only seals once its joints are packed (see Step 6).
@@ -40,11 +41,11 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 | Rule | Target | This build |
 |---|---|---|
 | Jacket gap | 1–2 in. Too tight chokes the air flow; too wide and the air doesn't heat up | 2 in |
-| Vent area vs. drum hole area | Vents at least equal to the total hole area, so the jacket never runs short of air | 3 vents × 8¼ in × 3¼ in ≈ **80 sq in**. Drum hole area: **to be measured** (see below) |
+| Vents vs. drum holes | Air has to pass through both, so the **smaller opening controls the flow**. Make the vents the smaller one; then they work as the throttle | Vents: 3 × 8¼ × 3¼ in ≈ **80 sq in**. Drum holes: **≈190 sq in** (measured). Vents are the throttle ✓ |
 | Top of the jacket | Sealed | Brick cap with packed joints |
-| Air under the drum | Drum raised 2–3 in | Risers at 2¾ in |
+| Air under the fire | Bottom grate raised about 2–3 in | Risers at 2¼ in, grate at 2¾ in |
 
-**Measuring the drum's hole area:** count the holes in a 2 × 2 in patch, then measure one hole's diameter *d*. Total hole area ≈ (holes in patch ÷ 4) × drum wall area × π × (*d*/2)². The drum wall is about π × 23 × 13½ ≈ 975 sq in, plus about 415 sq in of bottom. Record the result here: **____ sq in**.
+**Drum hole area (measured):** a 2 × 2 in patch has a 4 × 4 grid of 16 oval holes, each ½ × ⅛ in (≈0.049 sq in). That's 4 holes per sq in over ≈975 sq in of wall: about 3,900 holes, or **≈190 sq in** open. At 2–3 times the 80 sq in of vents, the vents set the airflow: block one with a half brick to calm the fire, open all three to run it hot. 80 sq in is plenty of intake for a 23 in fire. Add a 4th vent only if testing shows the fire is starved for air.
 
 **How this differs from a Solo Stove:** a Solo Stove puts its preheated-air holes in a ring near the top, which gives you the "smokeless" flame jets along the rim. The washer drum has holes over the whole wall, so preheated air comes in at every height. You get a hotter, cleaner fire than an open pit, but not the jets. It's fine for grilling.
 
@@ -54,7 +55,7 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 
 **On hand**
 - About 70 red clay bricks. Tap-test them: a clear ring means solid, a dull thud means a hidden crack. Use cracked ones as spares.
-- The washer drum, your dome lid and your current 23 in grate
+- The washer drum, your dome lid, and your old 23 in grate (it becomes the bottom grate)
 - Gravel, about 3 cu ft (a 40 in circle, 4 in deep)
 - Rebar, plain bare steel only, not green epoxy-coated
 - An old bed frame (angle iron) for grate rails. Grind the paint off and confirm it isn't galvanized.
@@ -74,8 +75,7 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 ## Drum prep (it's an old drum: check it)
 
 - [ ] Remove any **plastic balance ring** (often at the rim) and any plastic or rubber parts.
-- [ ] Check the hub on the bottom: aluminum hubs can soften in a long, hot fire. If yours has one, don't let coals pile against it.
-- [ ] Look for thin spots, cracks or rust-through. A bent or dented drum is fine as long as it still sits level on the risers.
+- [ ] Look for thin spots, cracks or rust-through. A bent or dented drum is fine as long as it still sits level on the bottom grate.
 - [ ] Burn off any residue with a small fire before building the ring around it.
 
 ---
@@ -98,12 +98,13 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 
 ### Step 2: Risers
 1. Set **3 bricks flat** in a triangle at the center, each about 6 in out from center.
-2. Press them about **½ in into the gravel** so their tops sit at **2¾ in**.
+2. Press them about **1 in into the gravel** so their tops sit at **2¼ in**.
 3. Check that all three are level with each other.
+4. Lay the **old 23 in grill grate** on the risers. That's the bottom grate: the fire burns on it, and ash falls through to the gravel. A grate's thickness adds about ½ in, so its top sits at about 2¾ in.
 
 ### Step 3: Set the drum
-1. Center the drum on the risers.
-2. Check that the rim is level. It should land at **16¼ in**.
+1. Stand the drum (an open tube) on the bottom grate, centered.
+2. Check that the rim is level. It should land at **16¼ in**. If it sits high or low, adjust how far the risers are pressed into the gravel.
 
 ![Plan view](diagrams/01-plan-view.svg)
 
@@ -137,17 +138,17 @@ The ring can be dry-stacked. Clay-sand mortar makes it sturdier and seals it bet
 
 ![Section with heights](diagrams/04-section-heights.svg)
 
-### Step 7: Fire grate inside the drum
+### Step 7: Fire height (wood vs. charcoal)
 
-![Fire grate insert](diagrams/06-fire-grate-insert.svg)
+![Fire grate setups](diagrams/06-fire-grate-insert.svg)
 
-- **Wood:** set 3 bricks **flat** on the drum floor and lay 5–6 rebar bars across them, about 20 in long and 1½–2 in apart. The grate sits about 3¼ in up and leaves room for ash underneath.
-- **Charcoal:** stand the same 3 bricks **on end** so the grate sits about 8¼ in up. That puts the coals about 8½ in below the cooking grate instead of 13½ in.
-- A 16–18 in cast-iron log grate works in place of the rebar.
+- **Wood:** build the fire right on the bottom grate. Flames reach the cooking grate, about 16¾ in up.
+- **Charcoal:** charcoal needs to sit closer to the food. Stand 3 bricks **on end** on the bottom grate and lay a small grate on them, either a 16–18 in round grate or 5–6 bare rebar bars (not green epoxy-coated). That puts the coals about 8½ in below the cooking grate.
+- The old grill grate now sits in direct fire, so expect it to warp over time. When it gives out, replace it with a heavier one: solid bars ¼ in or thicker, or cast iron.
 
 ### Step 8: Cooking grate
 - **30 in grate (upgrade, 28–32 in OK):** sits directly on the cap, about 4 in onto brick all the way around. Solid bars ¼ in or thicker, or cast iron.
-- **Your current 23 in grate:** cut two pieces of angle iron about 30 in long, grind the paint off, and lay them across the cap about 16 in apart. The grate sits on them.
+- **This is a new purchase.** The old 23 in grate is now the bottom grate. Cast iron gives the best sear but is heavy (often 25–40 lb) and needs seasoning. Solid steel bars are lighter and need less care.
 - The dome lid goes on the grate, the same as before.
 
 ### Step 9: First fires
@@ -160,7 +161,7 @@ The ring can be dry-stacked. Clay-sand mortar makes it sturdier and seals it bet
 
 | | Wood | Charcoal |
 |---|---|---|
-| Fire grate | Bricks flat, 3¼ in up | Bricks on end, 8¼ in up |
+| Fire sits on | The bottom grate | Bricks on end + small grate, about 8½ in below the food |
 | Vents | All 3 open | Close 1–2 to control the heat |
 | Smoke | Some at first; the jacket cuts it down a lot | Very little |
 | Flavor | Strong smoke flavor | Cleaner; add wood chunks for flavor |
@@ -172,7 +173,7 @@ The ring can be dry-stacked. Clay-sand mortar makes it sturdier and seals it bet
 - Don't fill the drum past about **¾ full**. Leave room above the wood for the smoke to burn off.
 - Burn **dry, split wood**. Wet wood smokes no matter how the pit is built.
 - Keep the **vents clear** of ash, leaves and snow.
-- **Empty the ash before it reaches the fire grate**, about every 2–3 fires. Also clear any ash building up under the drum.
+- **Rake the ash out from under the bottom grate** through the rake-out vent every 2–3 fires, before it builds up to the grate. There's only about 2 in of space under there.
 
 ---
 
@@ -205,11 +206,12 @@ Also note how evenly the drum heats, whether the cap joints pass the smoke test,
 | Problem | Likely cause | Fix |
 |---|---|---|
 | Lots of smoke | Wet wood, overfilled drum, blocked vents | Use dry splits, burn smaller, clear the vents |
-| Fire is weak or smolders | Ash buried the fire grate or the bottom holes | Empty the ash |
+| Fire is weak or smolders | Ash built up under the bottom grate | Rake out the ash through the rake-out vent |
+| Fire starved even with clean ash and all vents open | Not enough intake | Add a 4th vent opposite the rake-out |
 | Fire runs too hot for cooking | Too much air | Partly block 1–2 vents with half bricks |
 | A brick cracked or popped | It was still wet, or the fire was too big too soon | Swap in a spare and keep the first fires small |
 | Ring shifted after a thaw | Frost movement in a dry-stacked ring | Reset the bricks. Better drainage under the pad helps |
-| Grate wobbles | Smaller than the cap opening | Use the angle-iron rails, or upgrade to a 30 in grate |
+| Grate wobbles | Smaller than the cap opening | Use a 28–32 in grate. Two angle-iron rails across the cap work in a pinch |
 
 ---
 
@@ -232,7 +234,7 @@ Also note how evenly the drum heats, whether the cap joints pass the smoke test,
 | Courses 2–5 | 40 |
 | Cap | ~19 |
 | **Total** | **~69** |
-| Fire grate insert (optional) | 3 more |
+| Charcoal riser bricks (optional) | 3 more |
 | Spares from 100 | ~28 |
 
 ---
