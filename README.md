@@ -1,5 +1,7 @@
 # Washer-Drum Fire Pit with Brick Air Jacket
 
+> See [CHANGELOG.md](CHANGELOG.md) for what changed between versions, and why.
+
 A backyard wood-fire grill built from a stainless washing-machine drum wrapped in a ring of salvaged red brick. The 2-inch gap between drum and brick is an **air jacket**: cool air enters vents at the bottom, heats up as it rises along the hot drum, and feeds the fire through the drum's perforations. Result: a hotter fire with less smoke than an open pit, plus brick mass that holds and radiates heat.
 
 > **3D model:** open [`model.html`](model.html) in a browser. You can step through the build, rotate it, switch to a top view and turn on a cutaway.
@@ -57,7 +59,7 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 **On hand**
 - About 70 red clay bricks. Tap-test them: a clear ring means solid, a dull thud means a hidden crack. Use cracked ones as spares.
 - The washer drum, your dome lid, and your old 23 in grate (it becomes the bottom grate)
-- Gravel, about 9–10 cu ft for the 4 in pad (about 52 in square) plus filling the block cores
+- Gravel, about 9–10 cu ft: **CA-6** (angular crushed stone with fines, which tamps hard) for the 4 in pad, about 52 in square, plus **clean stone** with no fines (CA-7 or #57) to fill the block holes so they drain. Skip rounded pea gravel; it rolls.
 - **22 cinder blocks** (two-core, 8 × 8 × 16 in): 18 for the platform, 4 for the seat
 - Sand, about 1½ cu ft (a 1 in layer on the 48 × 48 in platform)
 - Rebar, plain bare steel only, not green epoxy-coated
@@ -85,10 +87,23 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 
 ## Site
 
-- At least **10 ft** from the house, garage, porch, fences (vinyl fences warp from heat) and anything that burns
-- Not under tree branches
+- At least **15 ft** from any building (Brookfield's rule), and farther from fences (vinyl warps from heat) and anything that burns
+- Not under tree branches: 15–20 ft or more of clear sky overhead
 - On level ground that drains. Don't build it in a low spot.
-- Check your village's current recreational fire rules. Brookfield allowed backyard fire pits in 2015.
+
+### Local rules (Brookfield, IL)
+
+Brookfield allowed backyard fire pits in June 2015. As reported then, the rules are:
+
+| Rule | This build |
+|---|---|
+| At least 15 ft from a building | House about 33 ft, garage over 50 ft, fence over 70 ft ✓ |
+| Fire no larger than 3 ft across × 2 ft high | Interpreted as the **fire** itself (the International Fire Code defines it by fuel area). The fire is 23 in across × 13½ in tall ✓ |
+| Covered | Grate on, dome lid on top ✓ |
+| Seasoned hardwood or charcoal only | ✓ No trash, yard waste or treated wood |
+| No burning between 11 p.m. and 11 a.m. | Burn only from 11 a.m. to 11 p.m. |
+
+The rules can change. Check the current village code if anything here looks different.
 
 ---
 
@@ -98,9 +113,9 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 The platform gets the fire off frozen, wet ground, drains through the gravel, and raises the cooking grate to about 28½ in, so you're not bent all the way over.
 
 1. Mark a **52 in square**. Strip the sod and dig **4 in** deep.
-2. Fill with gravel in two layers, **tamping each one**, then check it's level in two directions.
+2. Fill with **CA-6** in two 2 in layers, **tamping each one**, then check it's level in two directions.
 3. Lay **18 cinder blocks flat, holes facing up**: 3 across (16 in each) by 6 rows deep (8 in each) = **48 × 48 in**. Butt them tight and keep them level.
-4. **Fill the block holes with gravel.** Water drains straight through, and the platform stays stable.
+4. **Fill the block holes with clean stone** (CA-7 or #57, no fines). Water drains straight through, and the platform stays stable.
 5. Spread **1 in of sand** over the whole top and screed it level. The sand shields the concrete from falling embers, since block cracks when hot coals land on it fire after fire.
 
 ![Block platform and heights](diagrams/04-section-heights.svg)
@@ -200,9 +215,10 @@ Use 4 of the spare blocks for 2 stacks, 2 blocks tall, with a flat stone slab or
 ## Safety
 
 - **Outdoors only.** Never under a covered porch, in a garage or carport, or next to windows or doors. A clean-burning wood fire still produces carbon monoxide.
-- Keep **10 ft** from buildings and anything that burns, and clear of overhead branches.
+- Keep **15 ft** from buildings (Brookfield's rule), well clear of anything that burns, and clear of overhead branches. Burn only between 11 a.m. and 11 p.m.
 - Keep a hose or a bucket of water and a shovel nearby. Don't burn on high-wind days.
 - **Put it out completely:** drown it, stir, and drown it again. Coals stay hot for hours inside brick.
+- **Aim the water at the ash inside the drum, not at hot bricks or a hot cast-iron grate.** Lift the grate off first, or let it cool. Cold water on hot brick or cast iron can crack them.
 - Follow your village's burn rules and any burn bans.
 
 ---
