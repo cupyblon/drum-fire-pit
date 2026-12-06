@@ -15,12 +15,12 @@ A backyard wood-fire grill built from a stainless washing-machine drum wrapped i
 | Ring | 10-sided, 10 bricks per course, 5 courses |
 | Air gap | 2 in all the way around |
 | Ring inside / outside | 27 in / about 34–35 in |
-| Air vents | 3, one brick left out of the bottom course each, evenly spaced |
-| Cap | About 19 bricks laid crosswise, resting on the drum lip |
+| Air vents | 3, one brick left out of the bottom course each, evenly spaced. Point one toward where you stand (ash rake-out) |
+| Cap | About 19 bricks laid crosswise, resting on the drum lip, **joints packed with clay-sand** |
 | Heights | Riser top 2¾ in, drum rim and ring top 16¼ in, cap top 19½ in |
-| Gravel pad | 40 in circle, 2–3 in deep |
+| Gravel pad | 40 in circle, 4 in deep, compacted |
 | Bricks used | About 69 (3 risers + 47 ring + 19 cap) |
-| Cooking grate | 30 in round sits on the cap. Your current 23 in grate needs angle-iron rails |
+| Cooking grate | 30 in round (28–32 in OK), solid bars ¼ in or thicker, or cast iron. Sits on the cap. The current 23 in grate needs angle-iron rails |
 
 ---
 
@@ -33,16 +33,18 @@ There are two chambers:
 1. **The drum (inner chamber).** The fire burns here, on a raised grate so ash drops away from the wood.
 2. **The air jacket (outer chamber).** The 2 in gap between the drum and the brick. The fire heats the drum, the drum heats the air in the gap, and hot air rises. That pulls fresh air in through the vents, and it reaches the fire already preheated. Preheated air burns more of the smoke.
 
-The **brick cap** seals off the top of the gap, so the air has to go through the drum's holes instead of escaping out the top.
+The **brick cap** seals off the top of the gap, so the air has to go through the drum's holes instead of escaping out the top. **Straight bricks fanned around a circle leave wedge-shaped gaps**, so the cap only seals once its joints are packed (see Step 6).
 
 **The measurements that make it work**
 
 | Rule | Target | This build |
 |---|---|---|
 | Jacket gap | 1–2 in. Too tight chokes the air flow; too wide and the air doesn't heat up | 2 in |
-| Vent area vs. drum hole area | Vents at least equal to the total hole area, so the jacket never runs short of air | 3 vents ≈ 80 sq in |
-| Top of the jacket | Sealed | Brick cap |
+| Vent area vs. drum hole area | Vents at least equal to the total hole area, so the jacket never runs short of air | 3 vents × 8¼ in × 3¼ in ≈ **80 sq in**. Drum hole area: **to be measured** (see below) |
+| Top of the jacket | Sealed | Brick cap with packed joints |
 | Air under the drum | Drum raised 2–3 in | Risers at 2¾ in |
+
+**Measuring the drum's hole area:** count the holes in a 2 × 2 in patch, then measure one hole's diameter *d*. Total hole area ≈ (holes in patch ÷ 4) × drum wall area × π × (*d*/2)². The drum wall is about π × 23 × 13½ ≈ 975 sq in, plus about 415 sq in of bottom. Record the result here: **____ sq in**.
 
 **How this differs from a Solo Stove:** a Solo Stove puts its preheated-air holes in a ring near the top, which gives you the "smokeless" flame jets along the rim. The washer drum has holes over the whole wall, so preheated air comes in at every height. You get a hotter, cleaner fire than an open pit, but not the jets. It's fine for grilling.
 
@@ -53,7 +55,7 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 **On hand**
 - About 70 red clay bricks. Tap-test them: a clear ring means solid, a dull thud means a hidden crack. Use cracked ones as spares.
 - The washer drum, your dome lid and your current 23 in grate
-- Gravel, about 2–3 cu ft (about 4–5 half-cubic-foot bags' worth)
+- Gravel, about 3 cu ft (a 40 in circle, 4 in deep)
 - Rebar, plain bare steel only, not green epoxy-coated
 - An old bed frame (angle iron) for grate rails. Grind the paint off and confirm it isn't galvanized.
 - Optional: clay soil and sand for clay-sand mortar (1 part clay to 2–3 parts sand)
@@ -64,8 +66,17 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 - Angle grinder (for rebar and angle iron), gloves, eye protection
 
 **Optional purchases**
-- **30 in round cooking grate**, heavy steel or cast iron. Thin chrome-plated grates warp over wood fires.
+- **30 in round cooking grate** (28–32 in works). Solid steel bars **¼ in or thicker**, or cast iron. Skip expanded metal and thin chrome-plated wire, which warp over wood fires.
 - **16–18 in cast-iron log grate** for inside the drum, or make one from rebar.
+
+---
+
+## Drum prep (it's an old drum: check it)
+
+- [ ] Remove any **plastic balance ring** (often at the rim) and any plastic or rubber parts.
+- [ ] Check the hub on the bottom: aluminum hubs can soften in a long, hot fire. If yours has one, don't let coals pile against it.
+- [ ] Look for thin spots, cracks or rust-through. A bent or dented drum is fine as long as it still sits level on the risers.
+- [ ] Burn off any residue with a small fire before building the ring around it.
 
 ---
 
@@ -82,8 +93,8 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 
 ### Step 1: Gravel pad
 1. Mark a **40 in circle**: drive a stake at the center and swing a 20 in string.
-2. Strip the sod and dig **2–3 in** deep.
-3. Fill with gravel, tamp it, and check it's level in two directions.
+2. Strip the sod and dig **4 in** deep.
+3. Fill with gravel in two layers, **tamping each one**, then check it's level in two directions. Compacted gravel drains and resists frost movement better than a loose, thin layer.
 
 ### Step 2: Risers
 1. Set **3 bricks flat** in a triangle at the center, each about 6 in out from center.
@@ -100,6 +111,7 @@ The **brick cap** seals off the top of the gap, so the air has to go through the
 1. Lay a **10-sided ring** of bricks flat, long side running around the drum.
 2. Keep the **inner face of every brick 2 in from the drum**. Use the spacer.
 3. **Leave 3 bricks out**, evenly spaced (positions 1, 4 and 8 of 10). Those are the air vents.
+4. **Turn the ring so one vent faces where you'll stand.** That vent is your ash rake-out: a small garden hoe pulls ash from under the drum without taking anything apart.
 
 ### Step 5: Courses 2–5
 
@@ -119,7 +131,9 @@ The ring can be dry-stacked. Clay-sand mortar makes it sturdier and seals it bet
 1. Lay about **19 bricks crosswise**, pointing in toward the drum.
 2. The inner ends **rest on the drum lip** (about ½ in of overlap) and bridge the 2 in gap.
 3. The outer ends overhang the ring slightly.
-4. The cap seals off the top of the air jacket. Finished height is **19½ in**.
+4. **Pack every joint between cap bricks with clay-sand mix**, at least over the 2 in gap. Straight bricks fanned in a circle leave wedge-shaped slots. Over the gap they add up to roughly 25 sq in, about a third of the vent intake, and air would escape there instead of going through the drum.
+5. Finished height is **19½ in**.
+6. **Smoke test** on the first fire: hold a lit incense stick near the cap joints. If the smoke gets pulled sideways, or wisps rise from a joint, pack that joint again.
 
 ![Section with heights](diagrams/04-section-heights.svg)
 
@@ -132,7 +146,7 @@ The ring can be dry-stacked. Clay-sand mortar makes it sturdier and seals it bet
 - A 16–18 in cast-iron log grate works in place of the rebar.
 
 ### Step 8: Cooking grate
-- **30 in grate (upgrade):** sits directly on the cap, about 4 in onto brick all the way around.
+- **30 in grate (upgrade, 28–32 in OK):** sits directly on the cap, about 4 in onto brick all the way around. Solid bars ¼ in or thicker, or cast iron.
 - **Your current 23 in grate:** cut two pieces of angle iron about 30 in long, grind the paint off, and lay them across the cap about 16 in apart. The grate sits on them.
 - The dome lid goes on the grate, the same as before.
 
@@ -159,6 +173,30 @@ The ring can be dry-stacked. Clay-sand mortar makes it sturdier and seals it bet
 - Burn **dry, split wood**. Wet wood smokes no matter how the pit is built.
 - Keep the **vents clear** of ash, leaves and snow.
 - **Empty the ash before it reaches the fire grate**, about every 2–3 fires. Also clear any ash building up under the drum.
+
+---
+
+## Safety
+
+- **Outdoors only.** Never under a covered porch, in a garage or carport, or next to windows or doors. A clean-burning wood fire still produces carbon monoxide.
+- Keep **10 ft** from buildings and anything that burns, and clear of overhead branches.
+- Keep a hose or a bucket of water and a shovel nearby. Don't burn on high-wind days.
+- **Put it out completely:** drown it, stir, and drown it again. Coals stay hot for hours inside brick.
+- Follow your village's burn rules and any burn bans.
+
+---
+
+## Test log
+
+The claims "hotter fire, less smoke" are design intent until they're tested. Run the old open drum and the finished build with the same wood and log both.
+
+| Date | Setup | Wood (type, dryness) | Smoke at startup (0–5) | Smoke after 15 min (0–5) | Grate temp | Wood used / hour | Vents | Notes |
+|---|---|---|---|---|---|---|---|---|
+| | Open drum (baseline) | | | | | | n/a | |
+| | Brick ring | | | | | | 3 open | |
+| | Brick ring | | | | | | 1 blocked | |
+
+Also note how evenly the drum heats, whether the cap joints pass the smoke test, and whether ash builds up under the drum.
 
 ---
 
@@ -198,6 +236,11 @@ The ring can be dry-stacked. Clay-sand mortar makes it sturdier and seals it bet
 | Spares from 100 | ~28 |
 
 ---
+
+## Parked ideas
+
+- **Griddle top:** a flat steel plate (¼ in or thicker) laid on the cap over the fire works as a griddle for eggs, smash burgers and veggies.
+- **Fan-forced air:** a small USB fan pointed into one vent pushes extra air through the jacket, like commercial gasifier stoves. Expect a hotter fire, less smoke and faster-burning wood, with a risk of warping the drum. Not planned.
 
 ## Future: heated stone bench (spring, optional)
 

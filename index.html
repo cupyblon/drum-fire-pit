@@ -35,8 +35,8 @@ const S=[
 {t:'Set the drum',d:'Center the 23 in drum on the risers. Its rim lands at 16¼ in, the same height the brick ring will reach.'},
 {t:'First course + vents',d:'A 10-sided ring of bricks laid flat lengthwise, inner faces 2 in from the drum. Leave 3 bricks out, evenly spaced. Those gaps are the air vents.'},
 {t:'Courses 2–5',d:'10 bricks per course, each course shifted half a brick so the joints don\'t line up. Keep the gap even with a 2 in spacer. Fill the outer wedge gaps with clay-sand or stone chips. The top lands at 16¼ in.'},
-{t:'Brick cap',d:'About 19 bricks laid crosswise, pointing in at the drum, bridging the gap and resting on the drum lip. This closes off the top of the gap so the air has to go through the drum\'s holes.'},
-{t:'Running',d:'Cool air comes in at the vents, heats up as it rises in the gap, and feeds the fire through the drum\'s holes. Hotter fire, less smoke. The grate sits on the cap if it\'s 26 in or wider, with the dome lid on top.'}
+{t:'Brick cap',d:'About 19 bricks laid crosswise, pointing in at the drum, bridging the gap and resting on the drum lip. Pack every joint with clay-sand (shown tan). That closes off the top of the gap so the air has to go through the drum\'s holes.'},
+{t:'Running',d:'Cool air comes in at the vents, heats up as it rises in the gap, and feeds the fire through the drum\'s holes. Hotter fire, less smoke. A 30 in grate (28–32 in OK) sits on the cap, with the dome lid on top.'}
 ];
 const items=[],BR='#993C1D';
 function rect(cx,cy,ux,uy,len,wid){const nx=-uy,ny=ux,a=len/2,b=wid/2;return[[cx+ux*a+nx*b,cy+uy*a+ny*b],[cx-ux*a+nx*b,cy-uy*a+ny*b],[cx-ux*a-nx*b,cy-uy*a-ny*b],[cx+ux*a-nx*b,cy+uy*a-ny*b]];}
@@ -64,6 +64,7 @@ poly(arc(r,h1,0,360,48),topCol||col,st,sw,1);}
 function drum(){cyl(11.5,2.75,16.25,'#9A9DA1',step===3,'#2C2C2A');
 if(!top){for(let b=-40;b<=130;b+=8)for(let h=4;h<=15;h+=1.6){const p=Q(11.5*Math.cos(b*D),11.5*Math.sin(b*D),h);mk('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:1,fill:'#4A4C4F'});}}
 if(step>=7){if(top){mk('circle',{cx:275,cy:210,r:6*7.4,fill:'#D85A30','fill-opacity':0.9});}else{poly(arc(6,13,0,360,32),'#D85A30','none',0,0.9);const c=Q(0,0,13);[[-14,'#D85A30',30],[0,'#EF9F27',44],[14,'#D85A30',30]].forEach(f=>{const x=c[0]+f[0],y=c[1];mk('polygon',{points:(x-9)+','+y+' '+x+','+(y-f[2])+' '+(x+9)+','+y,fill:f[1]});});}}}
+function clay(){const h=top?0:19.45;const o=arc(18.6,h,0,360,48),i=arc(11.2,h,360,0,48);const d='M'+o.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z M'+i.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z';mk('path',{d:d,fill:'#C9A27A','fill-opacity':(cut&&!top)?0.3:1,'fill-rule':'evenodd',stroke:'none'});}
 function pl(pts,col,dash){mk('polyline',{points:pts.map(p=>P(p[0],p[1],p[2]).map(x=>x.toFixed(1)).join(',')).join(' '),fill:'none',stroke:col,'stroke-width':2,'stroke-dasharray':dash||'none','marker-end':'url(#arw)'});}
 const LB={1:[[[0,26,0],'40 in gravel pad']],2:[[[0,0,9],'3 risers, tops at 2¾ in']],3:[[[0,0,25],'Drum rim at 16¼ in']],4:[[[23,0,5],'Air vent'],[[0,-24,8],'Course 1: 7 bricks']],5:[[[0,0,26],'5 courses = 16¼ in'],[[-10,-10,21],'2 in air gap']],6:[[[0,0,28],'Cap rests on drum lip']],7:[[[25,0,9],'Cool air in'],[[0,0,36],'Heat up to the grate'],[[-22,4,12],'Air heats in the gap']]};
 function dep(it){const fr=it.f.map(p=>R(p[0],p[1]));let s=0;fr.forEach(p=>s+=p[0]+p[1]);return s/fr.length+it.h0*0.001;}
@@ -73,9 +74,9 @@ cyl(20,-2.5,0,'#B4B2A9',step===1);
 const srt=a=>a.slice().sort((x,y)=>top?(x.h1-y.h1):(dep(x)-dep(y)));
 const ris=vis.filter(i=>i.k==='riser'),ring=vis.filter(i=>i.k==='ring'),cap=vis.filter(i=>i.k==='cap');
 srt(ris).forEach(it=>prism(it,false));
-if(top){if(step>=3)drum();srt(ring).forEach(it=>prism(it,false));srt(cap).forEach(it=>prism(it,false));}
+if(top){if(step>=3)drum();srt(ring).forEach(it=>prism(it,false));if(step>=6)clay();srt(cap).forEach(it=>prism(it,false));}
 else{srt(ring.filter(it=>dep(it)<0)).forEach(it=>prism(it,false));if(step>=3)drum();
-srt(ring.filter(it=>dep(it)>=0)).forEach(it=>prism(it,cut));srt(cap).forEach(it=>prism(it,cut&&dep(it)>=0));}
+srt(ring.filter(it=>dep(it)>=0)).forEach(it=>prism(it,cut));if(step>=6)clay();srt(cap).forEach(it=>prism(it,cut&&dep(it)>=0));}
 if(step>=7){for(let x=-12;x<=12;x+=2){const y=Math.sqrt(169-x*x);const a=P(x,-y,19.6),b=P(x,y,19.6);mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#2C2C2A','stroke-width':1.2});}
 const rim=[];for(let i=0;i<=48;i++){const b=i*7.5*D;rim.push(P(13*Math.cos(b),13*Math.sin(b),19.6));}mk('polyline',{points:rim.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' '),fill:'none',stroke:'#2C2C2A','stroke-width':1.5});
 [0,108,252].forEach(t=>{const c=Math.cos(t*D),s=Math.sin(t*D);pl([[24*c,24*s,1.6],[14*c,14*s,1.6],[12.75*c,12.75*s,3],[12.75*c,12.75*s,14.5],[9.5*c,9.5*s,15.5]],'#378ADD');});
