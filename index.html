@@ -3,99 +3,191 @@
 <title>Washer-Drum Fire Pit: 3D Build Model</title>
 <style>
 :root{--radius:8px;--surface-1:#fafaf8;--surface-2:#ffffff;--text-primary:#1f1f1e;--text-secondary:#5f5e5a;--border-strong:#c9c7c0;--bg-accent:#e6f1fb;--text-accent:#185fa5;--border-accent:#378add}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--surface-1);color:var(--text-primary);max-width:640px;margin:0 auto;padding:16px}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--surface-1);color:var(--text-primary);max-width:680px;margin:0 auto;padding:16px}
 h1{font-size:20px;font-weight:600;margin:4px 0 8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .ctl button{font:inherit;font-size:13px;padding:6px 12px;border-radius:var(--radius);border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);cursor:pointer}
 .ctl button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
 .ctl button:disabled{opacity:.4;cursor:default}
-.ctl label{font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
+.rot{display:grid;grid-template-columns:auto 1fr 3.2em;gap:4px 8px;align-items:center;font-size:13px;color:var(--text-secondary);margin:8px 0}
+.rot input{width:100%}
+.rot output{text-align:right;font-variant-numeric:tabular-nums}
 .cap h3{margin:4px 0;font-size:16px}
 .cap p{margin:0;font-size:14px;line-height:1.6;color:var(--text-secondary)}
 .dots{display:flex;gap:6px}
 .dots span{width:8px;height:8px;border-radius:50%;background:var(--border-strong)}
 .dots span.on{background:var(--text-accent)}
-.lbl{font-size:12px;fill:var(--text-primary);paint-order:stroke;stroke:var(--surface-1);stroke-width:3px;stroke-linejoin:round}
-svg{background:var(--surface-2);border-radius:12px}
+#wrap{position:relative;width:100%;aspect-ratio:550/420;background:var(--surface-2);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab}
+#wrap canvas{display:block;width:100%;height:100%}
+#labels{position:absolute;inset:0;pointer-events:none}
+#labels div{position:absolute;transform:translate(-50%,-50%);font-size:12px;white-space:nowrap;color:var(--text-primary);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+#hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--text-secondary)}
+#err{display:none;padding:24px;font-size:14px}
 </style></head><body>
 <h1>Washer-drum fire pit: 3D build model</h1>
-<h2 class="sr-only">Seven-step rotatable 3D model of a washing-machine drum fire pit wrapped in a 10-sided red brick ring with a 2-inch air gap, bottom vents and a brick cap.</h2>
-<div class="ctl"><label>Rotate <input type="range" id="yaw" min="0" max="360" value="30" step="1"></label><button id="topb">Top view</button><button id="cut" class="on">Cutaway on</button></div>
-<svg id="scene" width="100%" viewBox="0 0 550 420" role="img" aria-label="3D drum and brick ring for the current step"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g id="L"></g></svg>
+<h2 class="sr-only">Seven-step 3D model of a washing-machine drum fire pit wrapped in a 10-sided red brick ring with a 2-inch air gap, bottom vents and a brick cap. Rotates on all three axes.</h2>
+<div class="rot">
+<label for="rx">Tilt (X)</label><input type="range" id="rx" min="-180" max="180" value="0" step="1"><output id="ox">0°</output>
+<label for="ry">Spin (Y)</label><input type="range" id="ry" min="-180" max="180" value="30" step="1"><output id="oy">30°</output>
+<label for="rz">Roll (Z)</label><input type="range" id="rz" min="-180" max="180" value="0" step="1"><output id="oz">0°</output>
+</div>
+<div class="ctl"><button id="reset">Reset view</button><button id="topb">Top view</button><button id="sideb">Side view</button><button id="cut" class="on">Cutaway on</button><button id="spin">Auto-spin</button></div>
+<div id="wrap" role="img" aria-label="3D drum and brick ring for the current step"><div id="labels"></div><div id="hint">Drag to rotate · Shift+drag to roll · Scroll or pinch to zoom</div><div id="err">This model needs WebGL, which this browser has turned off. The diagrams in the README show the same build.</div></div>
 <div class="cap"><h3 id="ttl"></h3><p id="txt"></p><p id="cntb" style="font-size:12px;margin-top:6px"></p></div>
 <div class="ctl"><button id="prev">Back</button><div class="dots" id="dots"></div><button id="next">Next</button><span id="cnt" style="font-size:13px;color:var(--text-secondary)"></span></div>
-<script>
-(()=>{
-const NS='http://www.w3.org/2000/svg',L=document.getElementById('L'),D=Math.PI/180;
-let step=1,yaw=30,top=false,cut=true;
+<p style="font-size:12px;color:var(--text-secondary);margin-top:16px">See <a href="https://github.com/cupyblon/drum-fire-pit">README.md</a> for the full build guide and diagrams. Units are inches.</p>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=id=>document.getElementById(id),D=Math.PI/180;
 const S=[
 {t:'Gravel pad + block platform',d:'Compacted 4 in gravel pad about 52 in square. On it, 18 cinder blocks laid flat, holes up, in a 48 × 48 in square, with the holes filled with gravel. Spread 1 in of sand on top. It gets the fire off frozen ground, drains, and raises the cooking grate to about 28½ in.'},
-{t:'Risers + bottom grate',d:'Three bricks laid flat, pointing out from the center like spokes, with the outer end about 11 in out so it sits right under the drum wall. Push them down through the sand onto the block so their tops sit 2¼ in above the sand. Lay the old 23 in grill grate on them. The fire burns on this grate, and ash falls through to the gravel.'},
-{t:'Set the drum',d:'The drum is an open tube with no top or bottom. Stand it on the bottom grate, centered. Its rim lands at 16¼ in, the same height the brick ring will reach.'},
+{t:'Risers + bottom grate',d:'Three bricks laid flat, pointing out from the center like spokes, with the outer end about 11 in out so it sits right under the drum wall. Push them down through the sand onto the block so their tops sit 2¼ in above the sand. Lay the old 23 in grill grate on them. The fire burns on this grate, and ash falls through to the sand.'},
+{t:'Set the drum',d:'The drum is an open tube with no top or bottom. Stand it on the bottom grate, centered, with the rim over all 3 risers. Its rim lands at 16¼ in, the same height the brick ring will reach.'},
 {t:'First course + vents',d:'A 10-sided ring of bricks laid flat lengthwise, inner faces 2 in from the drum. Leave 3 bricks out, evenly spaced. Those gaps are the air vents.'},
 {t:'Courses 2–5',d:'10 bricks per course, each course shifted half a brick so the joints don\'t line up. Keep the gap even with a 2 in spacer. Fill the outer wedge gaps with clay-sand or stone chips. The top lands at 16¼ in.'},
 {t:'Brick cap',d:'About 19 bricks laid crosswise, pointing in at the drum, bridging the gap and resting on the drum lip. Pack every joint with clay-sand (shown tan). That closes off the top of the gap so the air has to go through the drum\'s holes.'},
 {t:'Running',d:'Cool air comes in at the vents, heats up as it rises in the gap, and feeds the fire through the drum\'s holes. Hotter fire, less smoke. A 30 in grate (28–32 in OK) sits on the cap, with the dome lid on top.'}
 ];
-const items=[],BR='#993C1D';
-function rect(cx,cy,ux,uy,len,wid){const nx=-uy,ny=ux,a=len/2,b=wid/2;return[[cx+ux*a+nx*b,cy+uy*a+ny*b],[cx-ux*a+nx*b,cy-uy*a+ny*b],[cx-ux*a-nx*b,cy-uy*a-ny*b],[cx+ux*a-nx*b,cy+uy*a-ny*b]];}
-[90,210,330].forEach(a=>{const c=Math.cos(a*D),s=Math.sin(a*D);items.push({f:rect(7.25*c,7.25*s,c,s,8.25,3.5),h0:-1,h1:2.25,col:BR,st:2,k:'riser'});});
+const LB={1:[[0,0,30,'48 in block platform + sand']],2:[[0,8,0,'Bottom grate on 3 risers']],3:[[0,20,0,'Drum rim at 16¼ in']],4:[[24,4,0,'Air vent'],[0,6,-25,'Course 1: 7 bricks']],5:[[0,24,0,'5 courses = 16¼ in'],[-10,20,-10,'2 in air gap']],6:[[0,24,0,'Cap rests on drum lip']],7:[[27,4,0,'Cool air in'],[0,36,0,'Heat up to the grate'],[-22,12,6,'Air heats in the gap']]};
+
+const wrap=$('wrap');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){$('err').style.display='block';$('hint').style.display='none';throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+wrap.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,550/420,1,1000);
+let dist=115;
+function placeCam(){cam.position.set(0,dist*0.42,dist*0.91);cam.lookAt(0,0,0);}
+placeCam();
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8070,1.6));
+const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(40,80,60);scene.add(sun);
+
+// model: three.js y = height (in), x/z = plan; pivot at the model's middle height
+const pivot=new THREE.Group();scene.add(pivot);
+const model=new THREE.Group();model.position.y=-8;pivot.add(model);
+pivot.rotation.order='ZXY';
+
+const items=[]; // {obj, st, k, ang}
+const lam=c=>new THREE.MeshLambertMaterial({color:c});
+function add(obj,st,k,ang){model.add(obj);items.push({obj,st,k,ang});return obj;}
+function box(w,h,d,col){const g=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(g,lam(col));const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x000000,transparent:true,opacity:0.35}));m.add(e);m.userData.edge=e;return m;}
+// platform + sand
+add(box(48,8,48,0xC9C6BC),1,'base').position.y=-5;
+add(box(48,1,48,0xE3D3A8),1,'base').position.y=-0.5;
+// risers: radial, center r=7.25, -1..2.25
+[90,210,330].forEach(a=>{const m=box(8.25,3.25,3.5,0x993C1D);m.position.set(7.25*Math.cos(a*D),0.625,7.25*Math.sin(a*D));m.rotation.y=-a*D;add(m,2,'riser',a);});
+// bottom grate
+function grate(r,y,col,st,k){const g=new THREE.Group();const mat=lam(col);
+ const t=new THREE.Mesh(new THREE.TorusGeometry(r,0.3,8,64),mat);t.rotation.x=Math.PI/2;g.add(t);
+ for(let x=-r+1.5;x<=r-1.5;x+=2){const L=2*Math.sqrt(r*r-x*x);const b=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,L,6),mat);b.rotation.x=Math.PI/2;b.position.x=x;g.add(b);}
+ g.position.y=y;return add(g,st,k);}
+grate(11.5,2.5,0x2C2C2A,2,'grate');
+// drum with hole texture
+const cv=document.createElement('canvas');cv.width=512;cv.height=128;const cx=cv.getContext('2d');
+cx.fillStyle='#9A9DA1';cx.fillRect(0,0,512,128);cx.fillStyle='#3a3c3f';
+for(let i=0;i<64;i++)for(let j=0;j<7;j++){cx.beginPath();cx.ellipse(4+i*8,14+j*16,2.2,1.3,0,0,7);cx.fill();}
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+const drum=new THREE.Mesh(new THREE.CylinderGeometry(11.5,11.5,13.5,64,1,true),new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide}));
+drum.position.y=2.75+6.75;add(drum,3,'drum');
+// ring: 5 courses x 10, vents at 0,3,7 in course 1
 const vents=[0,3,7];
-for(let k=0;k<5;k++){for(let i=0;i<10;i++){if(k===0&&vents.includes(i))continue;const a=(i*36+(k%2?18:0))*D,c=Math.cos(a),s=Math.sin(a);items.push({f:rect(15.25*c,15.25*s,-s,c,8.25,3.5),h0:k*3.25,h1:(k+1)*3.25,col:k%2?'#A84A2A':BR,st:k===0?4:5,k:'ring'});}}
-for(let i=0;i<19;i++){const a=(i*360/19)*D,c=Math.cos(a),s=Math.sin(a);items.push({f:rect(15.125*c,15.125*s,c,s,8.25,3.5),h0:16.25,h1:19.5,col:'#8E3A1C',st:6,k:'cap'});}
-function R(x,y){const c=Math.cos(yaw*D),s=Math.sin(yaw*D);return[x*c-y*s,x*s+y*c];}
-function Q(x,y,h){if(top)return[275+x*7.4,210+y*7.4];return[275+(x-y)*0.866*4.4,15+((x+y)*0.5-h+56)*4.4];}
-function P(x,y,h){const r=R(x,y);return Q(r[0],r[1],h);}
-function mk(tag,at){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);L.appendChild(e);return e;}
-function sh(hex,f){const n=parseInt(hex.slice(1),16);return'rgb('+Math.round(((n>>16)&255)*f)+','+Math.round(((n>>8)&255)*f)+','+Math.round((n&255)*f)+')';}
-function poly(pts,fill,st,sw,op,ds){const e=mk('polygon',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:fill,stroke:st,'stroke-width':sw,'stroke-linejoin':'round'});if(op<1)e.setAttribute('fill-opacity',op);if(ds)e.setAttribute('stroke-dasharray',ds);return e;}
-function prism(it,ghost){const isNew=it.st===step;const fr=it.f.map(p=>R(p[0],p[1]));const st=ghost?'#888780':(isNew?'#D85A30':'rgba(0,0,0,0.35)'),sw=ghost?0.6:(isNew?1.3:0.5),op=ghost?0.08:1,ds=ghost?'3 3':null;
-if(top){poly(fr.map(p=>Q(p[0],p[1],0)),it.col,st,sw,op,ds);return;}
-let cx=0,cy=0;fr.forEach(p=>{cx+=p[0];cy+=p[1];});cx/=fr.length;cy/=fr.length;
-for(let i=0;i<fr.length;i++){const a=fr[i],b=fr[(i+1)%fr.length];const mx=(a[0]+b[0])/2-cx,my=(a[1]+b[1])/2-cy;if(mx+my<=0)continue;const ln=Math.hypot(mx,my);const f=0.6+0.25*((mx-my)/ln+1.42)/2.84;
-poly([Q(a[0],a[1],it.h0),Q(b[0],b[1],it.h0),Q(b[0],b[1],it.h1),Q(a[0],a[1],it.h1)],sh(it.col,f),st,sw,op,ds);}
-poly(fr.map(p=>Q(p[0],p[1],it.h1)),it.col,st,sw,op,ds);}
-function arc(r,h,a0,a1,n){const o=[];for(let i=0;i<=n;i++){const b=(a0+(a1-a0)*i/n)*D;o.push(Q(r*Math.cos(b),r*Math.sin(b),h));}return o;}
-function cyl(r,h0,h1,col,isNew,topCol){const st=isNew?'#D85A30':'rgba(0,0,0,0.35)',sw=isNew?1.4:0.5;
-if(top){poly(arc(r,0,0,360,48),topCol||col,st,sw,1);return;}
-poly(arc(r,h1,-45,135,36).concat(arc(r,h0,-45,135,36).reverse()),sh(col,0.78),st,sw,1);
-poly(arc(r,h1,0,360,48),topCol||col,st,sw,1);}
-function drum(){cyl(11.5,2.75,16.25,'#9A9DA1',step===3,'#2C2C2A');
-if(!top){for(let b=-40;b<=130;b+=8)for(let h=4;h<=15;h+=1.6){const p=Q(11.5*Math.cos(b*D),11.5*Math.sin(b*D),h);mk('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:1,fill:'#4A4C4F'});}}
-if(step>=7){if(top){mk('circle',{cx:275,cy:210,r:6*7.4,fill:'#D85A30','fill-opacity':0.9});}else{poly(arc(6,13,0,360,32),'#D85A30','none',0,0.9);const c=Q(0,0,13);[[-14,'#D85A30',30],[0,'#EF9F27',44],[14,'#D85A30',30]].forEach(f=>{const x=c[0]+f[0],y=c[1];mk('polygon',{points:(x-9)+','+y+' '+x+','+(y-f[2])+' '+(x+9)+','+y,fill:f[1]});});}}}
-function clay(){const h=top?0:19.45;const o=arc(18.6,h,0,360,48),i=arc(11.2,h,360,0,48);const d='M'+o.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z M'+i.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z';mk('path',{d:d,fill:'#C9A27A','fill-opacity':(cut&&!top)?0.3:1,'fill-rule':'evenodd',stroke:'none'});}
-function plat(){const it={f:[[-24,-24],[24,-24],[24,24],[-24,24]],h0:-9,h1:-1,col:'#C9C6BC',st:1};prism(it,false);const sd={f:[[-24,-24],[24,-24],[24,24],[-24,24]],h0:-1,h1:0,col:'#E3D3A8',st:1};prism(sd,false);}
-function bgrate(){for(let x=-10;x<=10;x+=2){const y=Math.sqrt(132-x*x);const a=P(x,-y,2.5),b=P(x,y,2.5);mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#2C2C2A','stroke-width':1.2});}const r=[];for(let i=0;i<=48;i++){const t=i*7.5*D;r.push(P(11.5*Math.cos(t),11.5*Math.sin(t),2.5));}mk('polyline',{points:r.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' '),fill:'none',stroke:'#2C2C2A','stroke-width':1.5});}
-function pl(pts,col,dash){mk('polyline',{points:pts.map(p=>P(p[0],p[1],p[2]).map(x=>x.toFixed(1)).join(',')).join(' '),fill:'none',stroke:col,'stroke-width':2,'stroke-dasharray':dash||'none','marker-end':'url(#arw)'});}
-const LB={1:[[[0,30,0],'48 in block platform + sand']],2:[[[0,0,9],'Bottom grate on 3 risers']],3:[[[0,0,25],'Drum rim at 16¼ in']],4:[[[23,0,5],'Air vent'],[[0,-24,8],'Course 1: 7 bricks']],5:[[[0,0,26],'5 courses = 16¼ in'],[[-10,-10,21],'2 in air gap']],6:[[[0,0,28],'Cap rests on drum lip']],7:[[[25,0,9],'Cool air in'],[[0,0,36],'Heat up to the grate'],[[-22,4,12],'Air heats in the gap']]};
-function dep(it){const fr=it.f.map(p=>R(p[0],p[1]));let s=0;fr.forEach(p=>s+=p[0]+p[1]);return s/fr.length+it.h0*0.001;}
-function render(){while(L.firstChild)L.removeChild(L.firstChild);
-const vis=items.filter(it=>it.st<=step);
-plat();
-const srt=a=>a.slice().sort((x,y)=>top?(x.h1-y.h1):(dep(x)-dep(y)));
-const ris=vis.filter(i=>i.k==='riser'),ring=vis.filter(i=>i.k==='ring'),cap=vis.filter(i=>i.k==='cap');
-srt(ris).forEach(it=>prism(it,false));if(step>=2)bgrate();
-if(top){if(step>=3)drum();srt(ring).forEach(it=>prism(it,false));if(step>=6)clay();srt(cap).forEach(it=>prism(it,false));}
-else{srt(ring.filter(it=>dep(it)<0)).forEach(it=>prism(it,false));if(step>=3)drum();
-srt(ring.filter(it=>dep(it)>=0)).forEach(it=>prism(it,cut));if(step>=6)clay();srt(cap).forEach(it=>prism(it,cut&&dep(it)>=0));}
-if(step>=7){for(let x=-12;x<=12;x+=2){const y=Math.sqrt(169-x*x);const a=P(x,-y,19.6),b=P(x,y,19.6);mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#2C2C2A','stroke-width':1.2});}
-const rim=[];for(let i=0;i<=48;i++){const b=i*7.5*D;rim.push(P(13*Math.cos(b),13*Math.sin(b),19.6));}mk('polyline',{points:rim.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' '),fill:'none',stroke:'#2C2C2A','stroke-width':1.5});
-[0,108,252].forEach(t=>{const c=Math.cos(t*D),s=Math.sin(t*D);pl([[24*c,24*s,1.6],[14*c,14*s,1.6],[12.75*c,12.75*s,3],[12.75*c,12.75*s,14.5],[9.5*c,9.5*s,15.5]],'#378ADD');});
-if(!top)pl([[0,0,21],[0,0,33]],'#D85A30','6 4');}
-(LB[step]||[]).forEach(l=>{const c=P(...l[0]);const t=mk('text',{x:c[0].toFixed(1),y:c[1].toFixed(1),'text-anchor':'middle','dominant-baseline':'central',class:'lbl'});t.textContent=l[1];});
-document.getElementById('cntb').textContent='Bricks used so far: '+vis.length+'. Orange outline = added this step. Blue = air, orange dashed = heat.';}
-const dots=document.getElementById('dots');S.forEach(()=>dots.appendChild(document.createElement('span')));
-function upd(){document.getElementById('ttl').textContent=step+'. '+S[step-1].t;document.getElementById('txt').textContent=S[step-1].d;
-[...dots.children].forEach((d,i)=>d.className=i<step?'on':'');document.getElementById('cnt').textContent='Step '+step+' of '+S.length;
-document.getElementById('prev').disabled=step===1;document.getElementById('next').disabled=step===S.length;render();}
-document.getElementById('prev').onclick=()=>{if(step>1){step--;upd();}};
-document.getElementById('next').onclick=()=>{if(step<S.length){step++;upd();}};
-document.getElementById('yaw').oninput=e=>{yaw=+e.target.value;render();};
-const tb=document.getElementById('topb');tb.onclick=()=>{top=!top;tb.classList.toggle('on',top);render();};
-const cb=document.getElementById('cut');cb.onclick=()=>{cut=!cut;cb.classList.toggle('on',cut);cb.textContent=cut?'Cutaway on':'Cutaway off';render();};
+for(let k=0;k<5;k++)for(let i=0;i<10;i++){if(k===0&&vents.includes(i))continue;const a=i*36+(k%2?18:0);
+ const m=box(3.5,3.25,8.25,k%2?0xA84A2A:0x993C1D);m.position.set(15.25*Math.cos(a*D),k*3.25+1.625,15.25*Math.sin(a*D));m.rotation.y=-a*D;add(m,k===0?4:5,'ring',a);}
+// cap: 19 radial bricks
+for(let i=0;i<19;i++){const a=i*360/19;const m=box(8.25,3.25,3.5,0x8E3A1C);m.position.set(15.125*Math.cos(a*D),16.25+1.625,15.125*Math.sin(a*D));m.rotation.y=-a*D;add(m,6,'cap',a);}
+// clay joints
+const clay=new THREE.Mesh(new THREE.RingGeometry(11.2,18.6,64),new THREE.MeshLambertMaterial({color:0xC9A27A,side:THREE.DoubleSide,transparent:true,opacity:0.9}));
+clay.rotation.x=-Math.PI/2;clay.position.y=19.52;add(clay,6,'clay');
+// step 7: cooking grate, fire, air + heat arrows
+grate(15,19.7,0x2C2C2A,7,'run');
+const fireG=new THREE.Group();
+[[0,10,0xEF9F27],[-3,7,0xD85A30],[3,7,0xD85A30]].forEach(f=>{const c=new THREE.Mesh(new THREE.ConeGeometry(2.4,f[1],12),new THREE.MeshBasicMaterial({color:f[2]}));c.position.set(f[0],3+f[1]/2,0);fireG.add(c);});
+const bed=new THREE.Mesh(new THREE.CylinderGeometry(6,6,0.6,32),new THREE.MeshBasicMaterial({color:0xD85A30}));bed.position.y=3;fireG.add(bed);
+add(fireG,7,'run');
+function path(pts,col,dashed){const v=pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]));const g=new THREE.BufferGeometry().setFromPoints(v);
+ const mat=dashed?new THREE.LineDashedMaterial({color:col,dashSize:1.5,gapSize:1}):new THREE.LineBasicMaterial({color:col});
+ const grp=new THREE.Group();const l=new THREE.Line(g,mat);if(dashed)l.computeLineDistances();grp.add(l);
+ const a=v[v.length-1],b=v[v.length-2],dir=a.clone().sub(b).normalize();const h=new THREE.Mesh(new THREE.ConeGeometry(0.7,2,10),new THREE.MeshBasicMaterial({color:col}));
+ h.position.copy(a);h.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);grp.add(h);return add(grp,7,'run');}
+[0,108,252].forEach(t=>{const c=Math.cos(t*D),s=Math.sin(t*D);path([[26*c,1.6,26*s],[14*c,1.6,14*s],[12.75*c,3,12.75*s],[12.75*c,14.5,12.75*s],[9.5*c,15.5,9.5*s]],0x378ADD);});
+path([[0,21,0],[0,34,0]],0xD85A30,true);
+
+let step=1,cut=true;
+const ghostMat=new THREE.MeshLambertMaterial({color:0xbbbbbb,transparent:true,opacity:0.08,depthWrite:false});
+const camDir=new THREE.Vector3(),tmp=new THREE.Vector3();
+function applyStep(){
+ // which way is the camera, in the model's own plan coordinates
+ const inv=new THREE.Matrix4().copy(model.matrixWorld).invert();
+ camDir.copy(cam.position).applyMatrix4(inv);camDir.y=0;const camLen=camDir.length();if(camLen>0.01)camDir.divideScalar(camLen);
+ const looksDown=Math.abs(cam.position.clone().applyMatrix4(inv).normalize().y)>0.97;
+ let n=0;
+ items.forEach(it=>{const o=it.obj;o.visible=it.st<=step;if(!o.visible)return;
+  if(['riser','ring','cap'].includes(it.k))n++;
+  if(!o.isMesh)return;
+  const isNew=it.st===step;const e=o.userData.edge;
+  let ghost=false;
+  if(cut&&!looksDown&&(it.k==='ring'||it.k==='cap')){tmp.set(Math.cos(it.ang*D),0,Math.sin(it.ang*D));ghost=tmp.dot(camDir)>0.2;}
+  if(!o.userData.mat)o.userData.mat=o.material;
+  o.material=ghost?ghostMat:o.userData.mat;
+  if(e){e.material.color.set(ghost?0x888780:(isNew?0xD85A30:0x000000));e.material.opacity=ghost?0.5:(isNew?1:0.35);}
+ });
+ clay.material.opacity=(cut&&!looksDown)?0.3:0.95;
+ $('cntb').textContent='Bricks used so far: '+n+'. Orange outline = added this step. Blue = air, orange dashed = heat.';
+}
+// labels
+const labEl=$('labels');
+function drawLabels(){labEl.innerHTML='';const w=wrap.clientWidth,h=wrap.clientHeight;
+ (LB[step]||[]).forEach(l=>{const v=new THREE.Vector3(l[0],l[1],l[2]).applyMatrix4(model.matrixWorld).project(cam);if(v.z>1)return;
+  const d=document.createElement('div');d.textContent=l[3];d.style.left=((v.x+1)/2*w)+'px';d.style.top=((1-v.y)/2*h)+'px';labEl.appendChild(d);});}
+
+// rotation state
+const rx=$('rx'),ry=$('ry'),rz=$('rz');
+function wrapDeg(a){return((a+180)%360+360)%360-180;}
+function setRot(x,y,z){rx.value=Math.round(wrapDeg(x));ry.value=Math.round(wrapDeg(y));rz.value=Math.round(wrapDeg(z));draw();}
+function draw(){
+ $('ox').textContent=rx.value+'°';$('oy').textContent=ry.value+'°';$('oz').textContent=rz.value+'°';
+ pivot.rotation.set(rx.value*D,ry.value*D,rz.value*D);
+ const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ scene.updateMatrixWorld(true);applyStep();renderer.render(scene,cam);drawLabels();}
+[rx,ry,rz].forEach(el=>el.oninput=()=>{stopSpin();draw();});
+
+// drag: horizontal = spin, vertical = tilt, shift (or two-finger twist) = roll
+let drag=null;
+wrap.addEventListener('pointerdown',e=>{stopSpin();drag={x:e.clientX,y:e.clientY,shift:e.shiftKey};wrap.setPointerCapture(e.pointerId);wrap.style.cursor='grabbing';});
+wrap.addEventListener('pointermove',e=>{if(!drag||pts.size>1)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+ if(drag.shift||e.shiftKey)setRot(+rx.value,+ry.value,+rz.value-dx*0.5);else setRot(+rx.value+dy*0.5,+ry.value+dx*0.5,+rz.value);});
+const endDrag=()=>{drag=null;wrap.style.cursor='grab';};
+wrap.addEventListener('pointerup',endDrag);wrap.addEventListener('pointercancel',endDrag);
+wrap.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(250,Math.max(55,dist*(1+Math.sign(e.deltaY)*0.08)));placeCam();draw();},{passive:false});
+// pinch zoom + two-finger twist = roll
+const pts=new Map();let pinch=null;
+wrap.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),ang:Math.atan2(b[1]-a[1],b[0]-a[0]),dist};}});
+wrap.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2&&pinch){const [a,b]=[...pts.values()];
+ const d=Math.hypot(a[0]-b[0],a[1]-b[1]),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);dist=Math.min(250,Math.max(55,pinch.dist*pinch.d/d));placeCam();
+ setRot(+rx.value,+ry.value,+rz.value-(ang-pinch.ang)/D);pinch.ang=ang;}});
+const lift=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;};
+wrap.addEventListener('pointerup',lift);wrap.addEventListener('pointercancel',lift);
+
+// buttons
+let spinId=null;
+function stopSpin(){if(spinId){cancelAnimationFrame(spinId);spinId=null;$('spin').classList.remove('on');}}
+$('spin').onclick=()=>{if(spinId){stopSpin();return;}$('spin').classList.add('on');const f=()=>{setRot(+rx.value,+ry.value+1,+rz.value);spinId=requestAnimationFrame(f);};f();};
+$('reset').onclick=()=>{stopSpin();dist=115;placeCam();setRot(0,30,0);};
+$('topb').onclick=()=>{stopSpin();setRot(66,+ry.value,0);};
+$('sideb').onclick=()=>{stopSpin();setRot(-24,+ry.value,0);};
+$('cut').onclick=()=>{cut=!cut;$('cut').classList.toggle('on',cut);$('cut').textContent=cut?'Cutaway on':'Cutaway off';draw();};
+
+// steps
+const dots=$('dots');S.forEach(()=>dots.appendChild(document.createElement('span')));
+function upd(){$('ttl').textContent=step+'. '+S[step-1].t;$('txt').textContent=S[step-1].d;
+ [...dots.children].forEach((d,i)=>d.className=i<step?'on':'');$('cnt').textContent='Step '+step+' of '+S.length;
+ $('prev').disabled=step===1;$('next').disabled=step===S.length;draw();}
+$('prev').onclick=()=>{if(step>1){step--;upd();}};
+$('next').onclick=()=>{if(step<S.length){step++;upd();}};
+addEventListener('resize',draw);
 upd();
-})();
+window.__fp={get step(){return step;}};
 </script>
-<p style="font-size:12px;color:var(--text-secondary);margin-top:16px">See README.md for the full build guide and diagrams.</p>
 </body></html>

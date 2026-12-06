@@ -6,6 +6,22 @@ Status: **design only. Not yet built or tested.** Performance claims ("hotter, l
 
 ---
 
+## v2.5: 3D model rotates on all three axes (2026-12-06)
+
+**Changed**
+- Rebuilt the 3D model page (index.html / model.html) in real 3D with three.js. It now rotates on all three axes: tilt (X), spin (Y) and roll (Z).
+- Controls: three sliders; drag to spin and tilt, Shift+drag (or a two-finger twist on a phone) to roll; scroll or pinch to zoom; Reset, Top view, Side view, Cutaway and Auto-spin buttons.
+- The cutaway now ghosts whichever bricks face the viewer, from any angle.
+- Risers are drawn in the v2.4 position, under the drum wall.
+
+**Why**
+- The old page was a flat drawing that faked depth, so it could only spin around one axis. Being able to tilt and roll it makes the air gap, vents, risers and cap easier to see.
+
+**Trade-off**
+- The page loads three.js from a CDN (jsDelivr), so it needs an internet connection. The old version worked offline.
+
+---
+
 ## v2.4: Risers under the drum wall, grate and sand upkeep (2026-12-06)
 
 **Changed**
